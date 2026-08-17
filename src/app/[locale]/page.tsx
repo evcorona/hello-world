@@ -16,7 +16,7 @@ export default async function WorldPage({
         locale={locale}
         variant="world"
       />
-      <main className="flex flex-1 flex-col justify-center px-4 py-4">
+      <main className="world-page-main flex flex-1 flex-col justify-start px-4 py-3 md:justify-center md:py-4">
         <WorldView />
       </main>
     </div>

@@ -19,13 +19,23 @@ export function HotspotNav({ activeHotspot, onSelect }: HotspotNavProps) {
   return (
     <nav
       aria-label={t('controls.zoneNav')}
-      className="w-full max-w-3xl"
+      className="w-full max-w-3xl px-1"
     >
-      <ul className="flex flex-wrap justify-center gap-2">
+      <ul
+        className={cn(
+          'flex gap-2',
+          'overflow-x-auto pb-1 snap-x snap-mandatory',
+          '[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden',
+          'md:flex-wrap md:justify-center md:overflow-visible md:snap-none',
+        )}
+      >
         {hotspots.map((zone) => {
           const isActive = activeHotspot === zone.id
           return (
-            <li key={zone.id}>
+            <li
+              key={zone.id}
+              className="shrink-0 snap-start"
+            >
               <motion.button
                 type="button"
                 onClick={() => onSelect(zone.id)}
@@ -36,7 +46,7 @@ export function HotspotNav({ activeHotspot, onSelect }: HotspotNavProps) {
                 className={cn(
                   pixelChip.base,
                   pixelChip.interactive,
-                  'relative',
+                  'relative min-h-11 px-3',
                 )}
               >
                 {isActive && (
@@ -48,7 +58,7 @@ export function HotspotNav({ activeHotspot, onSelect }: HotspotNavProps) {
                 )}
                 <span
                   className={cn(
-                    'relative z-10',
+                    'relative z-10 whitespace-nowrap',
                     isActive && 'text-ui-dialogTitle',
                   )}
                 >

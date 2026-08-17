@@ -73,11 +73,12 @@ export const componentStyles = {
     /* Sits inside the map frame like an RPG textbox so the controls below stay visible.
        Positioning avoids transform utilities because Framer Motion owns `transform`. */
     wrapper: 'absolute inset-x-0 bottom-0 z-30 flex justify-center p-2 md:p-4',
-    panel: 'w-full max-w-2xl',
+    panel: 'w-full max-w-2xl max-h-[42%] md:max-h-none',
     inner: [
       'border-[3px] border-solid border-ui-dialogBorder',
       'bg-ui-dialogBg/95 backdrop-blur-sm',
       'p-4 md:p-5',
+      'max-h-[38vh] overflow-y-auto md:max-h-none md:overflow-visible',
       'shadow-[6px_6px_0_0_rgba(0,0,0,0.4)]',
     ].join(' '),
     nameTag: 'font-pixel text-pixel-xs text-ui-dialogTitle mb-2',
@@ -85,7 +86,7 @@ export const componentStyles = {
   },
   gameModal: {
     overlay:
-      'fixed inset-0 z-40 bg-ui-overlay flex items-center justify-center p-4',
+      'fixed inset-0 z-40 bg-ui-overlay flex items-end justify-center p-4 pb-[calc(1rem+var(--safe-area-inset-bottom))] md:items-center md:pb-4',
     panel: [
       'relative w-full max-w-lg max-h-[85vh] overflow-y-auto',
       'border-[3px] border-solid border-ui-dialogBorder',

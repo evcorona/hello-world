@@ -38,12 +38,16 @@
   --font-body: var(--font-dm-sans);
   --tile-size: 32px;
   --map-max-width: 1120px;
-  --map-ui-reserve: 19rem;
+  --site-header-height: 3.25rem;
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --map-ui-reserve: calc(
+    var(--site-header-height) + 16rem + var(--safe-area-inset-bottom)
+  );
 }
 
 @media (min-width: 768px) {
   :root {
-    --map-ui-reserve: 17rem;
+    --map-ui-reserve: calc(var(--site-header-height) + 17rem);
   }
 }
 
@@ -82,6 +86,11 @@ body {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.world-page-main {
+  padding-bottom: calc(1rem + var(--safe-area-inset-bottom));
 }
 
 /* Framer Motion is handled by MotionConfig reducedMotion="user"; this covers the
@@ -94,15 +103,5 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

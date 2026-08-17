@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion'
 import { componentStyles, transitions } from '@/theme'
+import { useCoarsePointer } from '@/hooks/useCoarsePointer'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { PixelButton } from './PixelButton'
 import { PixelText } from './PixelText'
@@ -22,6 +23,7 @@ export function GameModal({
   children,
 }: GameModalProps) {
   const panelRef = useFocusTrap<HTMLDivElement>(isOpen, onClose)
+  const isCoarsePointer = useCoarsePointer()
 
   return (
     <AnimatePresence>
@@ -32,7 +34,7 @@ export function GameModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={transitions.micro}
-          onClick={onClose}
+          onClick={isCoarsePointer ? undefined : onClose}
           role="presentation"
         >
           <motion.div

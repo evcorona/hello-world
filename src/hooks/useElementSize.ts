@@ -7,6 +7,14 @@ export interface ElementSize {
   height: number
 }
 
+function readSize(element: HTMLElement): ElementSize {
+  const rect = element.getBoundingClientRect()
+  return {
+    width: Math.round(rect.width),
+    height: Math.round(rect.height),
+  }
+}
+
 export function useElementSize<T extends HTMLElement>() {
   const ref = useRef<T>(null)
   const [size, setSize] = useState<ElementSize>({ width: 0, height: 0 })
@@ -14,6 +22,8 @@ export function useElementSize<T extends HTMLElement>() {
   useEffect(() => {
     const element = ref.current
     if (!element) return undefined
+
+    setSize(readSize(element))
 
     const observer = new ResizeObserver((entries) => {
       const entry = entries[0]

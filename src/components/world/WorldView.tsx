@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { DialogBox } from '@/components/ui/DialogBox'
 import { GameModal } from '@/components/ui/GameModal'
@@ -56,6 +56,34 @@ export function WorldView() {
   const [dismissedHotspot, setDismissedHotspot] = useState<HotspotId | null>(
     null,
   )
+  const bottomUiRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const element = bottomUiRef.current
+    if (!element) return undefined
+
+    const updateReserve = () => {
+      const bottomHeight = element.getBoundingClientRect().height
+      const reserve =
+        52 + 36 + bottomHeight + 32 + 16 + getSafeAreaInsetBottom()
+
+      document.documentElement.style.setProperty(
+        '--map-ui-reserve',
+        `${Math.ceil(reserve)}px`,
+      )
+    }
+
+    updateReserve()
+    const observer = new ResizeObserver(updateReserve)
+    observer.observe(element)
+    window.addEventListener('orientationchange', updateReserve)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('orientationchange', updateReserve)
+      document.documentElement.style.removeProperty('--map-ui-reserve')
+    }
+  }, [])
 
   const hotspotLabels = Object.fromEntries(
     hotspots.map((zone) => [zone.id, t(zone.labelKey)]),
@@ -129,15 +157,20 @@ export function WorldView() {
         </DialogBox>
       </MapCanvas>
 
-      <div className="flex flex-col items-center gap-3 md:flex-row md:gap-8">
-        <TouchControls onMove={move} />
-        <WorldControls />
-      </div>
+      <div
+        ref={bottomUiRef}
+        className="flex w-full max-w-3xl flex-col items-center gap-3"
+      >
+        <div className="flex w-full flex-col items-center gap-3 md:flex-row md:justify-center md:gap-8">
+          <TouchControls onMove={move} />
+          <WorldControls />
+        </div>
 
-      <HotspotNav
-        activeHotspot={activeHotspot}
-        onSelect={handleHotspotSelect}
-      />
+        <HotspotNav
+          activeHotspot={activeHotspot}
+          onSelect={handleHotspotSelect}
+        />
+      </div>
 
       {modalHotspot && (
         <GameModal
@@ -151,4 +184,15 @@ export function WorldView() {
       )}
     </div>
   )
+}
+
+function getSafeAreaInsetBottom(): number {
+  if (typeof window === 'undefined') return 0
+
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue('--safe-area-inset-bottom')
+    .trim()
+
+  const parsed = Number.parseFloat(value)
+  return Number.isFinite(parsed) ? parsed : 0
 }

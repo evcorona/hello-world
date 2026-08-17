@@ -9,7 +9,7 @@ export function WorldControls() {
   const { pixelChip } = componentStyles
 
   return (
-    <div className="flex flex-col items-center gap-1.5 text-center">
+    <div className="hidden flex-col items-center gap-1.5 text-center md:flex">
       <span className={cn(pixelChip.base, pixelChip.static)}>
         {t('moveHint')}
       </span>

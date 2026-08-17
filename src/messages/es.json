@@ -14,6 +14,9 @@
   "controls": {
     "moveHint": "WASD o flechas para moverte",
     "exploreHint": "Camina sobre un objeto para abrirlo, o salta a una zona abajo",
+    "touchPadLabel": "Pad direccional",
+    "touchMoveHint": "Mantén pulsada una dirección para caminar",
+    "touchExploreHint": "Toca el mapa para caminar, o elige una zona abajo",
     "mapLabel": "Mapa interactivo en pixel art del estudio virtual de Elda",
     "zoneNav": "Zonas del estudio",
     "currentZone": "En: {zone}",

@@ -21,6 +21,7 @@ import {
   TILE_SIZE,
 } from '@/lib/canvas/worldMap'
 import { useElementSize } from '@/hooks/useElementSize'
+import { useCoarsePointer } from '@/hooks/useCoarsePointer'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { cn } from '@/lib/utils'
 import type { AvatarFacing, HotspotId, TilePosition } from '@/types/world'
@@ -51,8 +52,10 @@ export function MapCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const avatarRef = useRef<HTMLImageElement | null>(null)
   const displayRef = useRef({ x: tileX, y: tileY })
+  const pointerStartRef = useRef<{ x: number; y: number } | null>(null)
   const [hoveredTile, setHoveredTile] = useState<TilePosition | null>(null)
   const reducedMotion = useReducedMotion()
+  const isCoarsePointer = useCoarsePointer()
   const { ref: frameRef, size } = useElementSize<HTMLDivElement>()
 
   /* The render loop reads live values from refs so pointer moves and avatar steps
@@ -117,8 +120,25 @@ export function MapCanvas({
     [toTile],
   )
 
-  const handleClick = useCallback(
-    (event: React.MouseEvent<HTMLCanvasElement>) => {
+  const handlePointerDown = useCallback(
+    (event: React.PointerEvent<HTMLCanvasElement>) => {
+      pointerStartRef.current = { x: event.clientX, y: event.clientY }
+      const tile = toTile(event.clientX, event.clientY)
+      if (tile) setHoveredTile(tile)
+    },
+    [toTile],
+  )
+
+  const handlePointerUp = useCallback(
+    (event: React.PointerEvent<HTMLCanvasElement>) => {
+      const start = pointerStartRef.current
+      pointerStartRef.current = null
+      if (!start) return
+
+      const deltaX = event.clientX - start.x
+      const deltaY = event.clientY - start.y
+      if (deltaX * deltaX + deltaY * deltaY > 144) return
+
       const tile = toTile(event.clientX, event.clientY)
       if (!tile) return
 
@@ -197,7 +217,14 @@ export function MapCanvas({
       if (scene.activeHotspot) highlighted.add(scene.activeHotspot)
       if (hovered) highlighted.add(hovered.id)
 
-      drawHotspotLabels(ctx, scene.hotspotLabels, highlighted, pulse, hotspots)
+      if (!isCoarsePointer)
+        drawHotspotLabels(
+          ctx,
+          scene.hotspotLabels,
+          highlighted,
+          pulse,
+          hotspots,
+        )
 
       if (
         scene.hoveredTile &&
@@ -221,7 +248,7 @@ export function MapCanvas({
 
     frameId = window.requestAnimationFrame(render)
     return () => window.cancelAnimationFrame(frameId)
-  }, [size, reducedMotion])
+  }, [size, reducedMotion, isCoarsePointer])
 
   return (
     <div
@@ -237,8 +264,9 @@ export function MapCanvas({
         role="img"
         aria-label={ariaLabel}
         onPointerMove={handlePointerMove}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
         onPointerLeave={() => setHoveredTile(null)}
-        onClick={handleClick}
       />
       {children}
     </div>
