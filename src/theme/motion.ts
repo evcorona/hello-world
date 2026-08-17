@@ -12,7 +12,7 @@ export const durations = {
   medium: 360,
   /** Choreographed sequences. */
   complex: 600,
-} as const;
+} as const
 
 /**
  * Cubic-bezier control points. `enter` decelerates so incoming elements settle,
@@ -24,41 +24,41 @@ export const easings = {
   exit: [0.55, 0, 1, 0.45],
   move: [0.65, 0, 0.35, 1],
   overshoot: [0.34, 1.56, 0.64, 1],
-} as const;
+} as const
 
-export type EasingName = keyof typeof easings;
-export type DurationName = keyof typeof durations;
+export type EasingName = keyof typeof easings
+export type DurationName = keyof typeof durations
 
 export function toCssEasing(name: EasingName): string {
-  return `cubic-bezier(${easings[name].join(", ")})`;
+  return `cubic-bezier(${easings[name].join(', ')})`
 }
 
 export const cssEasings = {
-  enter: toCssEasing("enter"),
-  exit: toCssEasing("exit"),
-  move: toCssEasing("move"),
-  overshoot: toCssEasing("overshoot"),
-} as const;
+  enter: toCssEasing('enter'),
+  exit: toCssEasing('exit'),
+  move: toCssEasing('move'),
+  overshoot: toCssEasing('overshoot'),
+} as const
 
 /** Framer Motion expects seconds, the scale above is authored in milliseconds. */
 export function toSeconds(duration: DurationName): number {
-  return durations[duration] / 1000;
+  return durations[duration] / 1000
 }
 
 export const transitions = {
-  micro: { duration: toSeconds("micro"), ease: easings.enter },
-  small: { duration: toSeconds("small"), ease: easings.enter },
-  medium: { duration: toSeconds("medium"), ease: easings.enter },
-  exit: { duration: toSeconds("micro"), ease: easings.exit },
+  micro: { duration: toSeconds('micro'), ease: easings.enter },
+  small: { duration: toSeconds('small'), ease: easings.enter },
+  medium: { duration: toSeconds('medium'), ease: easings.enter },
+  exit: { duration: toSeconds('micro'), ease: easings.exit },
   /** Physical feel for elements the user pushes directly. */
-  press: { type: "spring", stiffness: 400, damping: 17 },
+  press: { type: 'spring', stiffness: 400, damping: 17 },
   /** Shared-layout indicator sliding between targets. */
-  indicator: { type: "spring", stiffness: 500, damping: 30 },
-} as const;
+  indicator: { type: 'spring', stiffness: 500, damping: 30 },
+} as const
 
 export const motionTokens = {
   durations,
   easings,
   cssEasings,
   transitions,
-} as const;
+} as const

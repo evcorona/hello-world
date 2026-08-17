@@ -1,16 +1,16 @@
-import Link from "next/link";
-import type { ComponentProps } from "react";
-import { componentStyles } from "@/theme";
-import { cn } from "@/lib/utils";
+import Link from 'next/link'
+import type { ComponentProps } from 'react'
+import { componentStyles } from '@/theme'
+import { cn } from '@/lib/utils'
 
-type PixelLinkVariant = keyof typeof componentStyles.pixelButton.variants;
+type PixelLinkVariant = keyof typeof componentStyles.pixelButton.variants
 
 interface PixelLinkProps extends ComponentProps<typeof Link> {
-  variant?: PixelLinkVariant;
+  variant?: PixelLinkVariant
 }
 
 export function PixelLink({
-  variant = "primary",
+  variant = 'primary',
   className,
   children,
   ...props
@@ -26,5 +26,5 @@ export function PixelLink({
     >
       {children}
     </Link>
-  );
+  )
 }

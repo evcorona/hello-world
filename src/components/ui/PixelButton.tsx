@@ -1,14 +1,14 @@
-import { componentStyles } from "@/theme";
-import { cn } from "@/lib/utils";
+import { componentStyles } from '@/theme'
+import { cn } from '@/lib/utils'
 
-type PixelButtonVariant = keyof typeof componentStyles.pixelButton.variants;
+type PixelButtonVariant = keyof typeof componentStyles.pixelButton.variants
 
 interface PixelButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: PixelButtonVariant;
+  variant?: PixelButtonVariant
 }
 
 export function PixelButton({
-  variant = "primary",
+  variant = 'primary',
   className,
   children,
   ...props
@@ -24,5 +24,5 @@ export function PixelButton({
     >
       {children}
     </button>
-  );
+  )
 }

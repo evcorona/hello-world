@@ -1,15 +1,19 @@
-import { componentStyles } from "@/theme";
-import { cn } from "@/lib/utils";
+import { componentStyles } from '@/theme'
+import { cn } from '@/lib/utils'
 
-type PixelPanelPadding = keyof typeof componentStyles.pixelPanel.padding;
+type PixelPanelPadding = keyof typeof componentStyles.pixelPanel.padding
 
 interface PixelPanelProps {
-  children: React.ReactNode;
-  className?: string;
-  padding?: PixelPanelPadding;
+  children: React.ReactNode
+  className?: string
+  padding?: PixelPanelPadding
 }
 
-export function PixelPanel({ children, className, padding = "md" }: PixelPanelProps) {
+export function PixelPanel({
+  children,
+  className,
+  padding = 'md',
+}: PixelPanelProps) {
   return (
     <div
       className={cn(
@@ -20,5 +24,5 @@ export function PixelPanel({ children, className, padding = "md" }: PixelPanelPr
     >
       {children}
     </div>
-  );
+  )
 }

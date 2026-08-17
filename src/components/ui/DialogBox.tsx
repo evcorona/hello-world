@@ -1,19 +1,25 @@
-"use client";
+'use client'
 
-import { motion, AnimatePresence } from "framer-motion";
-import { componentStyles, transitions } from "@/theme";
-import { PixelButton } from "./PixelButton";
+import { motion, AnimatePresence } from 'framer-motion'
+import { componentStyles, transitions } from '@/theme'
+import { PixelButton } from './PixelButton'
 
 interface DialogBoxProps {
-  isOpen: boolean;
-  speaker: string;
-  children: React.ReactNode;
-  onClose?: () => void;
-  closeLabel?: string;
+  isOpen: boolean
+  speaker: string
+  children: React.ReactNode
+  onClose?: () => void
+  closeLabel?: string
 }
 
-export function DialogBox({ isOpen, speaker, children, onClose, closeLabel }: DialogBoxProps) {
-  const { dialogBox } = componentStyles;
+export function DialogBox({
+  isOpen,
+  speaker,
+  children,
+  onClose,
+  closeLabel,
+}: DialogBoxProps) {
+  const { dialogBox } = componentStyles
 
   return (
     <AnimatePresence>
@@ -40,7 +46,10 @@ export function DialogBox({ isOpen, speaker, children, onClose, closeLabel }: Di
               <div className={dialogBox.content}>{children}</div>
               {onClose && closeLabel && (
                 <div className="mt-4 flex justify-end">
-                  <PixelButton variant="secondary" onClick={onClose}>
+                  <PixelButton
+                    variant="secondary"
+                    onClick={onClose}
+                  >
                     {closeLabel}
                   </PixelButton>
                 </div>
@@ -50,5 +59,5 @@ export function DialogBox({ isOpen, speaker, children, onClose, closeLabel }: Di
         </motion.div>
       )}
     </AnimatePresence>
-  );
+  )
 }

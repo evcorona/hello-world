@@ -5,17 +5,17 @@ export const spacing = {
   maxMapWidth: 1120,
   pixelBorder: 3,
   panelPadding: {
-    sm: "0.75rem",
-    md: "1rem",
-    lg: "1.5rem",
+    sm: '0.75rem',
+    md: '1rem',
+    lg: '1.5rem',
   },
   gap: {
-    xs: "0.25rem",
-    sm: "0.5rem",
-    md: "1rem",
-    lg: "1.5rem",
-    xl: "2rem",
+    xs: '0.25rem',
+    sm: '0.5rem',
+    md: '1rem',
+    lg: '1.5rem',
+    xl: '2rem',
   },
-} as const;
+} as const
 
-export type ThemeSpacing = typeof spacing;
+export type ThemeSpacing = typeof spacing

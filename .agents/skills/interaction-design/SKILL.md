@@ -1,11 +1,15 @@
 ---
 name: interaction-design
-description: Design and implement microinteractions, motion design, transitions, and user feedback patterns. Use when adding polish to UI interactions, implementing loading states, or creating delightful user experiences.
+description:
+  Design and implement microinteractions, motion design, transitions, and user
+  feedback patterns. Use when adding polish to UI interactions, implementing
+  loading states, or creating delightful user experiences.
 ---
 
 # Interaction Design
 
-Create engaging, intuitive interactions through motion, feedback, and thoughtful state transitions that enhance usability and delight users.
+Create engaging, intuitive interactions through motion, feedback, and thoughtful
+state transitions that enhance usability and delight users.
 
 ## When to Use This Skill
 
@@ -51,7 +55,7 @@ Motion should communicate, not decorate:
 ## Quick Start: Button Microinteraction
 
 ```tsx
-import { motion } from "framer-motion";
+import { motion } from 'framer-motion'
 
 export function InteractiveButton({ children, onClick }) {
   return (
@@ -59,12 +63,12 @@ export function InteractiveButton({ children, onClick }) {
       onClick={onClick}
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
-      transition={{ type: "spring", stiffness: 400, damping: 17 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 17 }}
       className="px-4 py-2 bg-blue-600 text-white rounded-lg"
     >
       {children}
     </motion.button>
-  );
+  )
 }
 ```
 
@@ -82,7 +86,7 @@ function CardSkeleton() {
       <div className="mt-4 h-4 bg-gray-200 rounded w-3/4" />
       <div className="mt-2 h-4 bg-gray-200 rounded w-1/2" />
     </div>
-  );
+  )
 }
 ```
 
@@ -96,10 +100,10 @@ function ProgressBar({ progress }: { progress: number }) {
         className="h-full bg-blue-600"
         initial={{ width: 0 }}
         animate={{ width: `${progress}%` }}
-        transition={{ ease: "easeOut" }}
+        transition={{ ease: 'easeOut' }}
       />
     </div>
-  );
+  )
 }
 ```
 
@@ -116,16 +120,16 @@ function Toggle({ checked, onChange }) {
       onClick={() => onChange(!checked)}
       className={`
         relative w-12 h-6 rounded-full transition-colors duration-200
-        ${checked ? "bg-blue-600" : "bg-gray-300"}
+        ${checked ? 'bg-blue-600' : 'bg-gray-300'}
       `}
     >
       <motion.span
         className="absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow"
         animate={{ x: checked ? 24 : 0 }}
-        transition={{ type: "spring", stiffness: 500, damping: 30 }}
+        transition={{ type: 'spring', stiffness: 500, damping: 30 }}
       />
     </button>
-  );
+  )
 }
 ```
 
@@ -134,7 +138,7 @@ function Toggle({ checked, onChange }) {
 **Framer Motion layout animations**:
 
 ```tsx
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from 'framer-motion'
 
 function PageTransition({ children, key }) {
   return (
@@ -149,7 +153,7 @@ function PageTransition({ children, key }) {
         {children}
       </motion.div>
     </AnimatePresence>
-  );
+  )
 }
 ```
 
@@ -159,24 +163,27 @@ function PageTransition({ children, key }) {
 
 ```tsx
 function RippleButton({ children, onClick }) {
-  const [ripples, setRipples] = useState([]);
+  const [ripples, setRipples] = useState([])
 
   const handleClick = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect()
     const ripple = {
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
       id: Date.now(),
-    };
-    setRipples((prev) => [...prev, ripple]);
+    }
+    setRipples((prev) => [...prev, ripple])
     setTimeout(() => {
-      setRipples((prev) => prev.filter((r) => r.id !== ripple.id));
-    }, 600);
-    onClick?.(e);
-  };
+      setRipples((prev) => prev.filter((r) => r.id !== ripple.id))
+    }, 600)
+    onClick?.(e)
+  }
 
   return (
-    <button onClick={handleClick} className="relative overflow-hidden">
+    <button
+      onClick={handleClick}
+      className="relative overflow-hidden"
+    >
       {children}
       {ripples.map((ripple) => (
         <span
@@ -186,7 +193,7 @@ function RippleButton({ children, onClick }) {
         />
       ))}
     </button>
-  );
+  )
 }
 ```
 
@@ -202,14 +209,14 @@ function SwipeCard({ children, onDismiss }) {
       dragConstraints={{ left: 0, right: 0 }}
       onDragEnd={(_, info) => {
         if (Math.abs(info.offset.x) > 100) {
-          onDismiss();
+          onDismiss()
         }
       }}
       className="cursor-grab active:cursor-grabbing"
     >
       {children}
     </motion.div>
-  );
+  )
 }
 ```
 
@@ -289,15 +296,15 @@ function SwipeCard({ children, onDismiss }) {
 ```tsx
 function AnimatedComponent() {
   const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+    '(prefers-reduced-motion: reduce)',
+  ).matches
 
   return (
     <motion.div
       animate={{ opacity: 1 }}
       transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
     />
-  );
+  )
 }
 ```
 

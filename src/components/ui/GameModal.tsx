@@ -1,21 +1,27 @@
-"use client";
+'use client'
 
-import { motion, AnimatePresence } from "framer-motion";
-import { componentStyles, transitions } from "@/theme";
-import { useFocusTrap } from "@/hooks/useFocusTrap";
-import { PixelButton } from "./PixelButton";
-import { PixelText } from "./PixelText";
+import { motion, AnimatePresence } from 'framer-motion'
+import { componentStyles, transitions } from '@/theme'
+import { useFocusTrap } from '@/hooks/useFocusTrap'
+import { PixelButton } from './PixelButton'
+import { PixelText } from './PixelText'
 
 interface GameModalProps {
-  isOpen: boolean;
-  title: string;
-  onClose: () => void;
-  closeLabel: string;
-  children: React.ReactNode;
+  isOpen: boolean
+  title: string
+  onClose: () => void
+  closeLabel: string
+  children: React.ReactNode
 }
 
-export function GameModal({ isOpen, title, onClose, closeLabel, children }: GameModalProps) {
-  const panelRef = useFocusTrap<HTMLDivElement>(isOpen, onClose);
+export function GameModal({
+  isOpen,
+  title,
+  onClose,
+  closeLabel,
+  children,
+}: GameModalProps) {
+  const panelRef = useFocusTrap<HTMLDivElement>(isOpen, onClose)
 
   return (
     <AnimatePresence>
@@ -42,11 +48,19 @@ export function GameModal({ isOpen, title, onClose, closeLabel, children }: Game
             aria-label={title}
           >
             <div className={componentStyles.gameModal.closeButton}>
-              <PixelButton variant="ghost" onClick={onClose} aria-label={closeLabel}>
+              <PixelButton
+                variant="ghost"
+                onClick={onClose}
+                aria-label={closeLabel}
+              >
                 ✕
               </PixelButton>
             </div>
-            <PixelText variant="title" as="h2" className={componentStyles.gameModal.title}>
+            <PixelText
+              variant="title"
+              as="h2"
+              className={componentStyles.gameModal.title}
+            >
               {title}
             </PixelText>
             {children}
@@ -54,5 +68,5 @@ export function GameModal({ isOpen, title, onClose, closeLabel, children }: Game
         </motion.div>
       )}
     </AnimatePresence>
-  );
+  )
 }

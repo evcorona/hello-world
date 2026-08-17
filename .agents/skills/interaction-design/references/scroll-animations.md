@@ -3,80 +3,80 @@
 ## Intersection Observer Hook
 
 ```tsx
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from 'react'
 
 interface UseInViewOptions {
-  threshold?: number | number[];
-  rootMargin?: string;
-  triggerOnce?: boolean;
+  threshold?: number | number[]
+  rootMargin?: string
+  triggerOnce?: boolean
 }
 
 function useInView<T extends HTMLElement>({
   threshold = 0,
-  rootMargin = "0px",
+  rootMargin = '0px',
   triggerOnce = false,
 }: UseInViewOptions = {}): [RefObject<T>, boolean] {
-  const ref = useRef<T>(null);
-  const [isInView, setIsInView] = useState(false);
+  const ref = useRef<T>(null)
+  const [isInView, setIsInView] = useState(false)
 
   useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
+    const element = ref.current
+    if (!element) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const inView = entry.isIntersecting;
-        setIsInView(inView);
+        const inView = entry.isIntersecting
+        setIsInView(inView)
         if (inView && triggerOnce) {
-          observer.unobserve(element);
+          observer.unobserve(element)
         }
       },
       { threshold, rootMargin },
-    );
+    )
 
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [threshold, rootMargin, triggerOnce]);
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [threshold, rootMargin, triggerOnce])
 
-  return [ref, isInView];
+  return [ref, isInView]
 }
 
 // Usage
 function FadeInSection({ children }) {
-  const [ref, isInView] = useInView({ threshold: 0.2, triggerOnce: true });
+  const [ref, isInView] = useInView({ threshold: 0.2, triggerOnce: true })
 
   return (
     <div
       ref={ref}
       className={`transition-all duration-700 ${
-        isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
     >
       {children}
     </div>
-  );
+  )
 }
 ```
 
 ## Scroll Progress Indicator
 
 ```tsx
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring } from 'framer-motion'
 
 function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
+  const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
     restDelta: 0.001,
-  });
+  })
 
   return (
     <motion.div
       className="fixed top-0 left-0 right-0 h-1 bg-blue-600 origin-left z-50"
       style={{ scaleX }}
     />
-  );
+  )
 }
 ```
 
@@ -104,24 +104,34 @@ function ScrollProgress() {
 ### Framer Motion Parallax
 
 ```tsx
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from 'framer-motion'
 
 function ParallaxHero() {
-  const ref = useRef(null);
+  const ref = useRef(null)
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start start", "end start"],
-  });
+    offset: ['start start', 'end start'],
+  })
 
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%'])
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.2])
 
   return (
-    <section ref={ref} className="relative h-screen overflow-hidden">
+    <section
+      ref={ref}
+      className="relative h-screen overflow-hidden"
+    >
       {/* Background image with parallax */}
-      <motion.div style={{ y, scale }} className="absolute inset-0">
-        <img src="/hero-bg.jpg" alt="" className="w-full h-full object-cover" />
+      <motion.div
+        style={{ y, scale }}
+        className="absolute inset-0"
+      >
+        <img
+          src="/hero-bg.jpg"
+          alt=""
+          className="w-full h-full object-cover"
+        />
       </motion.div>
 
       {/* Content fades out on scroll */}
@@ -132,7 +142,7 @@ function ParallaxHero() {
         <h1 className="text-6xl font-bold text-white">Welcome</h1>
       </motion.div>
     </section>
-  );
+  )
 }
 ```
 
@@ -142,23 +152,26 @@ function ParallaxHero() {
 
 ```tsx
 function ScrollAnimation() {
-  const containerRef = useRef(null);
+  const containerRef = useRef(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end start"],
-  });
+    offset: ['start end', 'end start'],
+  })
 
   // Different transformations based on scroll progress
-  const x = useTransform(scrollYProgress, [0, 1], [-200, 200]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
+  const x = useTransform(scrollYProgress, [0, 1], [-200, 200])
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, 360])
   const backgroundColor = useTransform(
     scrollYProgress,
     [0, 0.5, 1],
-    ["#3b82f6", "#8b5cf6", "#ec4899"],
-  );
+    ['#3b82f6', '#8b5cf6', '#ec4899'],
+  )
 
   return (
-    <div ref={containerRef} className="h-[200vh] py-20">
+    <div
+      ref={containerRef}
+      className="h-[200vh] py-20"
+    >
       <div className="sticky top-1/2 -translate-y-1/2 flex justify-center">
         <motion.div
           style={{ x, rotate, backgroundColor }}
@@ -166,7 +179,7 @@ function ScrollAnimation() {
         />
       </div>
     </div>
-  );
+  )
 }
 ```
 
@@ -174,22 +187,28 @@ function ScrollAnimation() {
 
 ```tsx
 function HorizontalScroll({ items }) {
-  const containerRef = useRef(null);
+  const containerRef = useRef(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end end"],
-  });
+    offset: ['start start', 'end end'],
+  })
 
   const x = useTransform(
     scrollYProgress,
     [0, 1],
-    ["0%", `-${(items.length - 1) * 100}%`],
-  );
+    ['0%', `-${(items.length - 1) * 100}%`],
+  )
 
   return (
-    <section ref={containerRef} className="relative h-[300vh]">
+    <section
+      ref={containerRef}
+      className="relative h-[300vh]"
+    >
       <div className="sticky top-0 h-screen overflow-hidden">
-        <motion.div style={{ x }} className="flex h-full">
+        <motion.div
+          style={{ x }}
+          className="flex h-full"
+        >
           {items.map((item, i) => (
             <div
               key={i}
@@ -201,7 +220,7 @@ function HorizontalScroll({ items }) {
         </motion.div>
       </div>
     </section>
-  );
+  )
 }
 ```
 
@@ -211,10 +230,13 @@ function HorizontalScroll({ items }) {
 
 ```tsx
 function StaggeredList({ items }) {
-  const [ref, isInView] = useInView({ threshold: 0.1, triggerOnce: true });
+  const [ref, isInView] = useInView({ threshold: 0.1, triggerOnce: true })
 
   return (
-    <ul ref={ref} className="space-y-4">
+    <ul
+      ref={ref}
+      className="space-y-4"
+    >
       {items.map((item, i) => (
         <motion.li
           key={item.id}
@@ -227,7 +249,7 @@ function StaggeredList({ items }) {
         </motion.li>
       ))}
     </ul>
-  );
+  )
 }
 ```
 
@@ -235,11 +257,14 @@ function StaggeredList({ items }) {
 
 ```tsx
 function TextReveal({ text }) {
-  const [ref, isInView] = useInView({ threshold: 0.5, triggerOnce: true });
-  const words = text.split(" ");
+  const [ref, isInView] = useInView({ threshold: 0.5, triggerOnce: true })
+  const words = text.split(' ')
 
   return (
-    <p ref={ref} className="text-4xl font-bold">
+    <p
+      ref={ref}
+      className="text-4xl font-bold"
+    >
       {words.map((word, i) => (
         <motion.span
           key={i}
@@ -252,7 +277,7 @@ function TextReveal({ text }) {
         </motion.span>
       ))}
     </p>
-  );
+  )
 }
 ```
 
@@ -260,18 +285,18 @@ function TextReveal({ text }) {
 
 ```tsx
 function ClipReveal({ children }) {
-  const [ref, isInView] = useInView({ threshold: 0.3, triggerOnce: true });
+  const [ref, isInView] = useInView({ threshold: 0.3, triggerOnce: true })
 
   return (
     <motion.div
       ref={ref}
-      initial={{ clipPath: "inset(0 100% 0 0)" }}
-      animate={isInView ? { clipPath: "inset(0 0% 0 0)" } : {}}
+      initial={{ clipPath: 'inset(0 100% 0 0)' }}
+      animate={isInView ? { clipPath: 'inset(0 0% 0 0)' } : {}}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
-  );
+  )
 }
 ```
 
@@ -279,17 +304,20 @@ function ClipReveal({ children }) {
 
 ```tsx
 function StickySection({ title, content, image }) {
-  const ref = useRef(null);
+  const ref = useRef(null)
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start start", "end start"],
-  });
+    offset: ['start start', 'end start'],
+  })
 
-  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [1, 1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1, 1, 0.8]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [1, 1, 0])
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1, 1, 0.8])
 
   return (
-    <section ref={ref} className="relative h-[200vh]">
+    <section
+      ref={ref}
+      className="relative h-[200vh]"
+    >
       <motion.div
         style={{ opacity, scale }}
         className="sticky top-0 h-screen flex items-center"
@@ -300,12 +328,16 @@ function StickySection({ title, content, image }) {
             <p className="mt-4 text-lg text-gray-600">{content}</p>
           </div>
           <div>
-            <img src={image} alt="" className="rounded-2xl shadow-xl" />
+            <img
+              src={image}
+              alt=""
+              className="rounded-2xl shadow-xl"
+            />
           </div>
         </div>
       </motion.div>
     </section>
-  );
+  )
 }
 ```
 
@@ -378,7 +410,7 @@ function FullPageScroll({ sections }) {
         </section>
       ))}
     </div>
-  );
+  )
 }
 ```
 
@@ -388,29 +420,29 @@ function FullPageScroll({ sections }) {
 // Use will-change sparingly
 const AnimatedElement = styled(motion.div)`
   will-change: transform;
-`;
+`
 
 // Debounce scroll handlers
 function useThrottledScroll(callback, delay = 16) {
-  const lastRun = useRef(0);
+  const lastRun = useRef(0)
 
   useEffect(() => {
     const handler = () => {
-      const now = Date.now();
+      const now = Date.now()
       if (now - lastRun.current >= delay) {
-        lastRun.current = now;
-        callback();
+        lastRun.current = now
+        callback()
       }
-    };
+    }
 
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, [callback, delay]);
+    window.addEventListener('scroll', handler, { passive: true })
+    return () => window.removeEventListener('scroll', handler)
+  }, [callback, delay])
 }
 
 // Use transform instead of top/left
 // Good
-const goodAnimation = { transform: "translateY(100px)" };
+const goodAnimation = { transform: 'translateY(100px)' }
 // Bad (causes reflow)
-const badAnimation = { top: "100px" };
+const badAnimation = { top: '100px' }
 ```

@@ -68,7 +68,10 @@ body {
    height so the controls below it stay above the fold. */
 .map-frame {
   width: 100%;
-  max-width: min(var(--map-max-width), calc((100dvh - var(--map-ui-reserve)) * 20 / 14));
+  max-width: min(
+    var(--map-max-width),
+    calc((100dvh - var(--map-ui-reserve)) * 20 / 14)
+  );
   aspect-ratio: 20 / 14;
 }
 

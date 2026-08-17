@@ -1,18 +1,18 @@
-"use client";
+'use client'
 
-import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
-import { DialogBox } from "@/components/ui/DialogBox";
-import { GameModal } from "@/components/ui/GameModal";
-import { useAvatarMovement } from "@/hooks/useAvatarMovement";
-import { useHotspotCollision } from "@/hooks/useHotspotCollision";
-import { hotspots } from "@/lib/canvas/worldMap";
-import type { HotspotId } from "@/types/world";
-import { HotspotNav } from "./HotspotNav";
-import { MapCanvas } from "./MapCanvas";
-import { TouchControls } from "./TouchControls";
-import { WorldControls } from "./WorldControls";
-import { ZoneIndicator } from "./ZoneIndicator";
+import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
+import { DialogBox } from '@/components/ui/DialogBox'
+import { GameModal } from '@/components/ui/GameModal'
+import { useAvatarMovement } from '@/hooks/useAvatarMovement'
+import { useHotspotCollision } from '@/hooks/useHotspotCollision'
+import { hotspots } from '@/lib/canvas/worldMap'
+import type { HotspotId } from '@/types/world'
+import { HotspotNav } from './HotspotNav'
+import { MapCanvas } from './MapCanvas'
+import { TouchControls } from './TouchControls'
+import { WorldControls } from './WorldControls'
+import { ZoneIndicator } from './ZoneIndicator'
 import {
   AboutPanelContent,
   ContactPanelContent,
@@ -20,34 +20,50 @@ import {
   HeroDialogContent,
   ProjectsPanelContent,
   SkillsPanelContent,
-} from "./PanelContents";
+} from './PanelContents'
 
-const MODAL_HOTSPOTS: HotspotId[] = ["coffee", "whiteboard", "bookshelf", "desk", "mailbox"];
+const MODAL_HOTSPOTS: HotspotId[] = [
+  'coffee',
+  'whiteboard',
+  'bookshelf',
+  'desk',
+  'mailbox',
+]
 
 const MODAL_TITLE_KEYS: Record<HotspotId, string> = {
-  entrance: "hero.name",
-  coffee: "sections.about.title",
-  whiteboard: "sections.skills.title",
-  bookshelf: "sections.experience.title",
-  desk: "sections.projects.title",
-  mailbox: "sections.contact.title",
-};
+  entrance: 'hero.name',
+  coffee: 'sections.about.title',
+  whiteboard: 'sections.skills.title',
+  bookshelf: 'sections.experience.title',
+  desk: 'sections.projects.title',
+  mailbox: 'sections.contact.title',
+}
 
 export function WorldView() {
-  const t = useTranslations();
-  const { tileX, tileY, facing, move, walkTo, goToHotspot, isAutoWalking, setInputLocked } =
-    useAvatarMovement();
-  const activeHotspot = useHotspotCollision({ tileX, tileY });
-  const [showIntro, setShowIntro] = useState(true);
-  const [dismissedHotspot, setDismissedHotspot] = useState<HotspotId | null>(null);
+  const t = useTranslations()
+  const {
+    tileX,
+    tileY,
+    facing,
+    move,
+    walkTo,
+    goToHotspot,
+    isAutoWalking,
+    setInputLocked,
+  } = useAvatarMovement()
+  const activeHotspot = useHotspotCollision({ tileX, tileY })
+  const [showIntro, setShowIntro] = useState(true)
+  const [dismissedHotspot, setDismissedHotspot] = useState<HotspotId | null>(
+    null,
+  )
 
   const hotspotLabels = Object.fromEntries(
     hotspots.map((zone) => [zone.id, t(zone.labelKey)]),
-  ) as Record<HotspotId, string>;
+  ) as Record<HotspotId, string>
 
   useEffect(() => {
-    setDismissedHotspot(null);
-  }, [activeHotspot]);
+    setDismissedHotspot(null)
+  }, [activeHotspot])
 
   /* Panels stay closed while a clicked route is still running: crossing a zone on the
      way somewhere else should not hijack the destination the user asked for. The check
@@ -58,36 +74,36 @@ export function WorldView() {
     MODAL_HOTSPOTS.includes(activeHotspot) &&
     dismissedHotspot !== activeHotspot
       ? activeHotspot
-      : null;
+      : null
 
-  const showHeroDialog = showIntro && !modalHotspot;
+  const showHeroDialog = showIntro && !modalHotspot
 
   useEffect(() => {
-    setInputLocked(Boolean(modalHotspot));
-  }, [modalHotspot, setInputLocked]);
+    setInputLocked(Boolean(modalHotspot))
+  }, [modalHotspot, setInputLocked])
 
   const handleHotspotSelect = (hotspotId: HotspotId) => {
-    goToHotspot(hotspotId);
-    setDismissedHotspot(null);
-    setShowIntro(hotspotId === "entrance");
-  };
+    goToHotspot(hotspotId)
+    setDismissedHotspot(null)
+    setShowIntro(hotspotId === 'entrance')
+  }
 
   const renderModalContent = (hotspot: HotspotId) => {
     switch (hotspot) {
-      case "coffee":
-        return <AboutPanelContent />;
-      case "whiteboard":
-        return <SkillsPanelContent />;
-      case "bookshelf":
-        return <ExperiencePanelContent />;
-      case "desk":
-        return <ProjectsPanelContent />;
-      case "mailbox":
-        return <ContactPanelContent />;
+      case 'coffee':
+        return <AboutPanelContent />
+      case 'whiteboard':
+        return <SkillsPanelContent />
+      case 'bookshelf':
+        return <ExperiencePanelContent />
+      case 'desk':
+        return <ProjectsPanelContent />
+      case 'mailbox':
+        return <ContactPanelContent />
       default:
-        return null;
+        return null
     }
-  };
+  }
 
   return (
     <div className="flex flex-col items-center gap-3">
@@ -99,15 +115,15 @@ export function WorldView() {
         facing={facing}
         activeHotspot={activeHotspot}
         hotspotLabels={hotspotLabels}
-        ariaLabel={t("controls.mapLabel")}
+        ariaLabel={t('controls.mapLabel')}
         onWalkTo={walkTo}
         onHotspotActivate={handleHotspotSelect}
       >
         <DialogBox
           isOpen={showHeroDialog}
-          speaker={t("hero.name")}
+          speaker={t('hero.name')}
           onClose={() => setShowIntro(false)}
-          closeLabel={t("common.close")}
+          closeLabel={t('common.close')}
         >
           <HeroDialogContent />
         </DialogBox>
@@ -118,18 +134,21 @@ export function WorldView() {
         <WorldControls />
       </div>
 
-      <HotspotNav activeHotspot={activeHotspot} onSelect={handleHotspotSelect} />
+      <HotspotNav
+        activeHotspot={activeHotspot}
+        onSelect={handleHotspotSelect}
+      />
 
       {modalHotspot && (
         <GameModal
           isOpen
           title={t(MODAL_TITLE_KEYS[modalHotspot])}
           onClose={() => setDismissedHotspot(modalHotspot)}
-          closeLabel={t("common.close")}
+          closeLabel={t('common.close')}
         >
           {renderModalContent(modalHotspot)}
         </GameModal>
       )}
     </div>
-  );
+  )
 }

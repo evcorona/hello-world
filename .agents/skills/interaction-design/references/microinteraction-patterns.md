@@ -5,12 +5,12 @@
 ### Loading Button
 
 ```tsx
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from 'framer-motion'
 
 interface LoadingButtonProps {
-  isLoading: boolean;
-  children: React.ReactNode;
-  onClick: () => void;
+  isLoading: boolean
+  children: React.ReactNode
+  onClick: () => void
 }
 
 function LoadingButton({ isLoading, children, onClick }: LoadingButtonProps) {
@@ -44,13 +44,16 @@ function LoadingButton({ isLoading, children, onClick }: LoadingButtonProps) {
         )}
       </AnimatePresence>
     </button>
-  );
+  )
 }
 
 // Spinner component
 function Spinner({ className }: { className?: string }) {
   return (
-    <svg className={`animate-spin ${className}`} viewBox="0 0 24 24">
+    <svg
+      className={`animate-spin ${className}`}
+      viewBox="0 0 24 24"
+    >
       <circle
         cx="12"
         cy="12"
@@ -63,7 +66,7 @@ function Spinner({ className }: { className?: string }) {
         strokeLinecap="round"
       />
     </svg>
-  );
+  )
 }
 ```
 
@@ -71,43 +74,43 @@ function Spinner({ className }: { className?: string }) {
 
 ```tsx
 function SubmitButton({ onSubmit }: { onSubmit: () => Promise<void> }) {
-  const [state, setState] = useState<"idle" | "loading" | "success" | "error">(
-    "idle",
-  );
+  const [state, setState] = useState<'idle' | 'loading' | 'success' | 'error'>(
+    'idle',
+  )
 
   const handleClick = async () => {
-    setState("loading");
+    setState('loading')
     try {
-      await onSubmit();
-      setState("success");
-      setTimeout(() => setState("idle"), 2000);
+      await onSubmit()
+      setState('success')
+      setTimeout(() => setState('idle'), 2000)
     } catch {
-      setState("error");
-      setTimeout(() => setState("idle"), 2000);
+      setState('error')
+      setTimeout(() => setState('idle'), 2000)
     }
-  };
+  }
 
   const icons = {
     idle: null,
     loading: <Spinner className="w-5 h-5" />,
     success: <CheckIcon className="w-5 h-5" />,
     error: <XIcon className="w-5 h-5" />,
-  };
+  }
 
   const colors = {
-    idle: "bg-blue-600 hover:bg-blue-700",
-    loading: "bg-blue-600",
-    success: "bg-green-600",
-    error: "bg-red-600",
-  };
+    idle: 'bg-blue-600 hover:bg-blue-700',
+    loading: 'bg-blue-600',
+    success: 'bg-green-600',
+    error: 'bg-red-600',
+  }
 
   return (
     <motion.button
       onClick={handleClick}
-      disabled={state === "loading"}
+      disabled={state === 'loading'}
       className={`flex items-center gap-2 px-4 py-2 text-white rounded-lg transition-colors ${colors[state]}`}
       animate={{
-        scale: state === "success" || state === "error" ? [1, 1.05, 1] : 1,
+        scale: state === 'success' || state === 'error' ? [1, 1.05, 1] : 1,
       }}
     >
       <AnimatePresence mode="wait">
@@ -122,12 +125,12 @@ function SubmitButton({ onSubmit }: { onSubmit: () => Promise<void> }) {
           </motion.span>
         )}
       </AnimatePresence>
-      {state === "idle" && "Submit"}
-      {state === "loading" && "Submitting..."}
-      {state === "success" && "Done!"}
-      {state === "error" && "Failed"}
+      {state === 'idle' && 'Submit'}
+      {state === 'loading' && 'Submitting...'}
+      {state === 'success' && 'Done!'}
+      {state === 'error' && 'Failed'}
     </motion.button>
-  );
+  )
 }
 ```
 
@@ -136,20 +139,20 @@ function SubmitButton({ onSubmit }: { onSubmit: () => Promise<void> }) {
 ### Floating Label Input
 
 ```tsx
-import { useState, useId } from "react";
+import { useState, useId } from 'react'
 
 function FloatingInput({
   label,
-  type = "text",
+  type = 'text',
 }: {
-  label: string;
-  type?: string;
+  label: string
+  type?: string
 }) {
-  const [value, setValue] = useState("");
-  const [isFocused, setIsFocused] = useState(false);
-  const id = useId();
+  const [value, setValue] = useState('')
+  const [isFocused, setIsFocused] = useState(false)
+  const id = useId()
 
-  const isFloating = isFocused || value.length > 0;
+  const isFloating = isFocused || value.length > 0
 
   return (
     <div className="relative">
@@ -168,40 +171,40 @@ function FloatingInput({
         className={`absolute left-4 transition-all duration-200 pointer-events-none
           ${
             isFloating
-              ? "top-0 -translate-y-1/2 text-xs bg-white px-1 text-blue-600"
-              : "top-1/2 -translate-y-1/2 text-gray-500"
+              ? 'top-0 -translate-y-1/2 text-xs bg-white px-1 text-blue-600'
+              : 'top-1/2 -translate-y-1/2 text-gray-500'
           }`}
       >
         {label}
       </label>
     </div>
-  );
+  )
 }
 ```
 
 ### Shake on Error
 
 ```tsx
-import { motion, useAnimation } from "framer-motion";
+import { motion, useAnimation } from 'framer-motion'
 
 function ShakeInput({ error, ...props }: InputProps & { error?: string }) {
-  const controls = useAnimation();
+  const controls = useAnimation()
 
   useEffect(() => {
     if (error) {
       controls.start({
         x: [0, -10, 10, -10, 10, 0],
         transition: { duration: 0.4 },
-      });
+      })
     }
-  }, [error, controls]);
+  }, [error, controls])
 
   return (
     <motion.div animate={controls}>
       <input
         {...props}
         className={`w-full px-4 py-2 border rounded-lg ${
-          error ? "border-red-500" : "border-gray-300"
+          error ? 'border-red-500' : 'border-gray-300'
         }`}
       />
       {error && (
@@ -214,7 +217,7 @@ function ShakeInput({ error, ...props }: InputProps & { error?: string }) {
         </motion.p>
       )}
     </motion.div>
-  );
+  )
 }
 ```
 
@@ -222,10 +225,10 @@ function ShakeInput({ error, ...props }: InputProps & { error?: string }) {
 
 ```tsx
 function TextareaWithCount({ maxLength = 280 }: { maxLength?: number }) {
-  const [value, setValue] = useState("");
-  const remaining = maxLength - value.length;
-  const isNearLimit = remaining <= 20;
-  const isOverLimit = remaining < 0;
+  const [value, setValue] = useState('')
+  const remaining = maxLength - value.length
+  const isNearLimit = remaining <= 20
+  const isOverLimit = remaining < 0
 
   return (
     <div className="relative">
@@ -238,10 +241,10 @@ function TextareaWithCount({ maxLength = 280 }: { maxLength?: number }) {
       <motion.span
         className={`absolute bottom-2 right-2 text-sm ${
           isOverLimit
-            ? "text-red-500"
+            ? 'text-red-500'
             : isNearLimit
-              ? "text-yellow-500"
-              : "text-gray-400"
+              ? 'text-yellow-500'
+              : 'text-gray-400'
         }`}
         animate={{ scale: isNearLimit ? [1, 1.1, 1] : 1 }}
         transition={{ duration: 0.2 }}
@@ -249,7 +252,7 @@ function TextareaWithCount({ maxLength = 280 }: { maxLength?: number }) {
         {remaining}
       </motion.span>
     </div>
-  );
+  )
 }
 ```
 
@@ -258,29 +261,29 @@ function TextareaWithCount({ maxLength = 280 }: { maxLength?: number }) {
 ### Toast Notifications
 
 ```tsx
-import { motion, AnimatePresence } from "framer-motion";
-import { createContext, useContext, useState, useCallback } from "react";
+import { motion, AnimatePresence } from 'framer-motion'
+import { createContext, useContext, useState, useCallback } from 'react'
 
 interface Toast {
-  id: string;
-  message: string;
-  type: "success" | "error" | "info";
+  id: string
+  message: string
+  type: 'success' | 'error' | 'info'
 }
 
 const ToastContext = createContext<{
-  addToast: (message: string, type: Toast["type"]) => void;
-} | null>(null);
+  addToast: (message: string, type: Toast['type']) => void
+} | null>(null)
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
-  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [toasts, setToasts] = useState<Toast[]>([])
 
-  const addToast = useCallback((message: string, type: Toast["type"]) => {
-    const id = Date.now().toString();
-    setToasts((prev) => [...prev, { id, message, type }]);
+  const addToast = useCallback((message: string, type: Toast['type']) => {
+    const id = Date.now().toString()
+    setToasts((prev) => [...prev, { id, message, type }])
     setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 3000);
-  }, []);
+      setToasts((prev) => prev.filter((t) => t.id !== id))
+    }, 3000)
+  }, [])
 
   return (
     <ToastContext.Provider value={{ addToast }}>
@@ -294,11 +297,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: 100, scale: 0.95 }}
               className={`px-4 py-3 rounded-lg shadow-lg ${
-                toast.type === "success"
-                  ? "bg-green-600"
-                  : toast.type === "error"
-                    ? "bg-red-600"
-                    : "bg-blue-600"
+                toast.type === 'success'
+                  ? 'bg-green-600'
+                  : toast.type === 'error'
+                    ? 'bg-red-600'
+                    : 'bg-blue-600'
               } text-white`}
             >
               {toast.message}
@@ -307,13 +310,13 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         </AnimatePresence>
       </div>
     </ToastContext.Provider>
-  );
+  )
 }
 
 export function useToast() {
-  const context = useContext(ToastContext);
-  if (!context) throw new Error("useToast must be within ToastProvider");
-  return context;
+  const context = useContext(ToastContext)
+  if (!context) throw new Error('useToast must be within ToastProvider')
+  return context
 }
 ```
 
@@ -322,42 +325,42 @@ export function useToast() {
 ```tsx
 function ConfirmButton({
   onConfirm,
-  confirmText = "Click again to confirm",
+  confirmText = 'Click again to confirm',
   children,
 }: {
-  onConfirm: () => void;
-  confirmText?: string;
-  children: React.ReactNode;
+  onConfirm: () => void
+  confirmText?: string
+  children: React.ReactNode
 }) {
-  const [isPending, setIsPending] = useState(false);
+  const [isPending, setIsPending] = useState(false)
 
   useEffect(() => {
     if (isPending) {
-      const timer = setTimeout(() => setIsPending(false), 3000);
-      return () => clearTimeout(timer);
+      const timer = setTimeout(() => setIsPending(false), 3000)
+      return () => clearTimeout(timer)
     }
-  }, [isPending]);
+  }, [isPending])
 
   const handleClick = () => {
     if (isPending) {
-      onConfirm();
-      setIsPending(false);
+      onConfirm()
+      setIsPending(false)
     } else {
-      setIsPending(true);
+      setIsPending(true)
     }
-  };
+  }
 
   return (
     <motion.button
       onClick={handleClick}
       className={`px-4 py-2 rounded-lg transition-colors ${
-        isPending ? "bg-red-600 text-white" : "bg-gray-200 text-gray-800"
+        isPending ? 'bg-red-600 text-white' : 'bg-gray-200 text-gray-800'
       }`}
       animate={{ scale: isPending ? [1, 1.02, 1] : 1 }}
     >
       <AnimatePresence mode="wait">
         <motion.span
-          key={isPending ? "confirm" : "idle"}
+          key={isPending ? 'confirm' : 'idle'}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
@@ -366,7 +369,7 @@ function ConfirmButton({
         </motion.span>
       </AnimatePresence>
     </motion.button>
-  );
+  )
 }
 ```
 
@@ -375,37 +378,37 @@ function ConfirmButton({
 ### Active Link Indicator
 
 ```tsx
-import { motion } from "framer-motion";
-import { usePathname } from "next/navigation";
+import { motion } from 'framer-motion'
+import { usePathname } from 'next/navigation'
 
 function Navigation({ items }: { items: { href: string; label: string }[] }) {
-  const pathname = usePathname();
+  const pathname = usePathname()
 
   return (
     <nav className="flex gap-1 p-1 bg-gray-100 rounded-lg">
       {items.map((item) => {
-        const isActive = pathname === item.href;
+        const isActive = pathname === item.href
         return (
           <Link
             key={item.href}
             href={item.href}
             className={`relative px-4 py-2 text-sm font-medium ${
-              isActive ? "text-white" : "text-gray-600 hover:text-gray-900"
+              isActive ? 'text-white' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             {isActive && (
               <motion.div
                 layoutId="activeNav"
                 className="absolute inset-0 bg-blue-600 rounded-md"
-                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
               />
             )}
             <span className="relative z-10">{item.label}</span>
           </Link>
-        );
+        )
       })}
     </nav>
-  );
+  )
 }
 ```
 
@@ -414,13 +417,16 @@ function Navigation({ items }: { items: { href: string; label: string }[] }) {
 ```tsx
 function MenuIcon({ isOpen }: { isOpen: boolean }) {
   return (
-    <button className="relative w-6 h-6" aria-label="Toggle menu">
+    <button
+      className="relative w-6 h-6"
+      aria-label="Toggle menu"
+    >
       <motion.span
         className="absolute left-0 h-0.5 w-6 bg-current"
         animate={{
-          top: isOpen ? "50%" : "25%",
+          top: isOpen ? '50%' : '25%',
           rotate: isOpen ? 45 : 0,
-          translateY: isOpen ? "-50%" : 0,
+          translateY: isOpen ? '-50%' : 0,
         }}
         transition={{ duration: 0.2 }}
       />
@@ -432,14 +438,14 @@ function MenuIcon({ isOpen }: { isOpen: boolean }) {
       <motion.span
         className="absolute left-0 h-0.5 w-6 bg-current"
         animate={{
-          bottom: isOpen ? "50%" : "25%",
+          bottom: isOpen ? '50%' : '25%',
           rotate: isOpen ? -45 : 0,
-          translateY: isOpen ? "50%" : 0,
+          translateY: isOpen ? '50%' : 0,
         }}
         transition={{ duration: 0.2 }}
       />
     </button>
-  );
+  )
 }
 ```
 
@@ -449,29 +455,29 @@ function MenuIcon({ isOpen }: { isOpen: boolean }) {
 
 ```tsx
 function LikeButton({ postId, initialLiked, initialCount }) {
-  const [liked, setLiked] = useState(initialLiked);
-  const [count, setCount] = useState(initialCount);
+  const [liked, setLiked] = useState(initialLiked)
+  const [count, setCount] = useState(initialCount)
 
   const handleLike = async () => {
     // Optimistic update
-    const newLiked = !liked;
-    setLiked(newLiked);
-    setCount((c) => c + (newLiked ? 1 : -1));
+    const newLiked = !liked
+    setLiked(newLiked)
+    setCount((c) => c + (newLiked ? 1 : -1))
 
     try {
-      await api.toggleLike(postId);
+      await api.toggleLike(postId)
     } catch {
       // Rollback on error
-      setLiked(!newLiked);
-      setCount((c) => c + (newLiked ? -1 : 1));
+      setLiked(!newLiked)
+      setCount((c) => c + (newLiked ? -1 : 1))
     }
-  };
+  }
 
   return (
     <motion.button
       onClick={handleLike}
       whileTap={{ scale: 0.9 }}
-      className={`flex items-center gap-2 ${liked ? "text-red-500" : "text-gray-500"}`}
+      className={`flex items-center gap-2 ${liked ? 'text-red-500' : 'text-gray-500'}`}
     >
       <motion.span
         animate={{ scale: liked ? [1, 1.3, 1] : 1 }}
@@ -490,33 +496,36 @@ function LikeButton({ postId, initialLiked, initialCount }) {
         </motion.span>
       </AnimatePresence>
     </motion.button>
-  );
+  )
 }
 ```
 
 ### Pull to Refresh
 
 ```tsx
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useMotionValue, useTransform } from 'framer-motion'
 
 function PullToRefresh({ onRefresh, children }) {
-  const y = useMotionValue(0);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const y = useMotionValue(0)
+  const [isRefreshing, setIsRefreshing] = useState(false)
 
-  const opacity = useTransform(y, [0, 60], [0, 1]);
-  const rotate = useTransform(y, [0, 60], [0, 180]);
+  const opacity = useTransform(y, [0, 60], [0, 1])
+  const rotate = useTransform(y, [0, 60], [0, 180])
 
   const handleDragEnd = async (_, info) => {
     if (info.offset.y > 60 && !isRefreshing) {
-      setIsRefreshing(true);
-      await onRefresh();
-      setIsRefreshing(false);
+      setIsRefreshing(true)
+      await onRefresh()
+      setIsRefreshing(false)
     }
-  };
+  }
 
   return (
     <div className="overflow-hidden">
-      <motion.div style={{ opacity }} className="flex justify-center py-4">
+      <motion.div
+        style={{ opacity }}
+        className="flex justify-center py-4"
+      >
         <motion.div style={{ rotate }}>
           {isRefreshing ? <Spinner /> : <ArrowDownIcon />}
         </motion.div>
@@ -531,6 +540,6 @@ function PullToRefresh({ onRefresh, children }) {
         {children}
       </motion.div>
     </div>
-  );
+  )
 }
 ```

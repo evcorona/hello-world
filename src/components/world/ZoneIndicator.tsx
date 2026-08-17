@@ -1,21 +1,25 @@
-"use client";
+'use client'
 
-import { useTranslations } from "next-intl";
-import { motion, AnimatePresence } from "framer-motion";
-import { getHotspotById } from "@/lib/canvas/worldMap";
-import { transitions } from "@/theme";
-import type { HotspotId } from "@/types/world";
+import { useTranslations } from 'next-intl'
+import { motion, AnimatePresence } from 'framer-motion'
+import { getHotspotById } from '@/lib/canvas/worldMap'
+import { transitions } from '@/theme'
+import type { HotspotId } from '@/types/world'
 
 interface ZoneIndicatorProps {
-  activeHotspot: HotspotId | null;
+  activeHotspot: HotspotId | null
 }
 
 export function ZoneIndicator({ activeHotspot }: ZoneIndicatorProps) {
-  const t = useTranslations();
-  const zone = activeHotspot ? getHotspotById(activeHotspot) : undefined;
+  const t = useTranslations()
+  const zone = activeHotspot ? getHotspotById(activeHotspot) : undefined
 
   return (
-    <div className="flex h-9 items-center justify-center" role="status" aria-live="polite">
+    <div
+      className="flex h-9 items-center justify-center"
+      role="status"
+      aria-live="polite"
+    >
       <AnimatePresence mode="wait">
         {zone && (
           <motion.div
@@ -26,13 +30,15 @@ export function ZoneIndicator({ activeHotspot }: ZoneIndicatorProps) {
             transition={transitions.micro}
             className="flex items-center gap-2 border-[2px] border-ui-dialogBorder bg-ui-dialogBg/90 px-3 py-1.5"
           >
-            <span className="font-pixel text-pixel-xs text-ui-dialogAccent">▶</span>
+            <span className="font-pixel text-pixel-xs text-ui-dialogAccent">
+              ▶
+            </span>
             <span className="font-body text-body-sm font-semibold text-ui-dialogTitle">
-              {t("controls.currentZone", { zone: t(zone.labelKey) })}
+              {t('controls.currentZone', { zone: t(zone.labelKey) })}
             </span>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
-  );
+  )
 }
