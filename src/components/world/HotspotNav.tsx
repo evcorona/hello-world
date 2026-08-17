@@ -21,21 +21,11 @@ export function HotspotNav({ activeHotspot, onSelect }: HotspotNavProps) {
       aria-label={t('controls.zoneNav')}
       className="w-full max-w-3xl px-1"
     >
-      <ul
-        className={cn(
-          'flex gap-2',
-          'overflow-x-auto pb-1 snap-x snap-mandatory',
-          '[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden',
-          'md:flex-wrap md:justify-center md:overflow-visible md:snap-none',
-        )}
-      >
+      <ul className="flex flex-wrap justify-center gap-2">
         {hotspots.map((zone) => {
           const isActive = activeHotspot === zone.id
           return (
-            <li
-              key={zone.id}
-              className="shrink-0 snap-start"
-            >
+            <li key={zone.id}>
               <motion.button
                 type="button"
                 onClick={() => onSelect(zone.id)}
