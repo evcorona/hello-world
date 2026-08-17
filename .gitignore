@@ -15,10 +15,13 @@
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.swp
 
 # debug
 npm-debug.log*
@@ -26,12 +29,20 @@ pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
-.env*.local
+# env files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# other package managers (pnpm is pinned in package.json)
+package-lock.json
+yarn.lock
 
 # vercel
 .vercel
 
-# typescript
+# typescript / tooling
 *.tsbuildinfo
 next-env.d.ts
+.eslintcache
+.turbo

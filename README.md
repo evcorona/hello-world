@@ -1,6 +1,6 @@
 # Elda Corona — Pixel Portfolio
 
-Interactive portfolio inspired by Gather Town: explore a 2D pixel-art office, walk with WASD / arrow keys, and auto-open sections when you reach each zone.
+Interactive portfolio. Explore a 2D pixel-art office, walk with WASD / arrow keys, and auto-open sections when you reach each zone.
 
 ## Stack
 
@@ -27,15 +27,15 @@ Open [http://localhost:3000/en](http://localhost:3000/en)
 
 All design tokens live under `src/theme/`:
 
-| File | Purpose |
-|------|---------|
-| `colors.ts` | **Source of truth** for palette (world, UI, classic, semantic) |
-| `typography.ts` | Fonts, sizes, line heights |
-| `spacing.ts` | Tile size, map dimensions, gaps |
-| `motion.ts` | Duration scale, easing curves, Framer Motion presets |
-| `componentStyles.ts` | Reusable Tailwind class presets for UI components |
-| `cssVars.ts` | Generates CSS custom properties from theme |
-| `index.ts` | Single export: `theme` object |
+| File                 | Purpose                                                        |
+| -------------------- | -------------------------------------------------------------- |
+| `colors.ts`          | **Source of truth** for palette (world, UI, classic, semantic) |
+| `typography.ts`      | Fonts, sizes, line heights                                     |
+| `spacing.ts`         | Tile size, map dimensions, gaps                                |
+| `motion.ts`          | Duration scale, easing curves, Framer Motion presets           |
+| `componentStyles.ts` | Reusable Tailwind class presets for UI components              |
+| `cssVars.ts`         | Generates CSS custom properties from theme                     |
+| `index.ts`           | Single export: `theme` object                                  |
 
 When you change colors:
 
@@ -71,12 +71,12 @@ Adjust look globally via `src/theme/componentStyles.ts`.
 Every animation pulls from one scale in `src/theme/motion.ts`, so nothing is timed by
 hand. The heavier the change on screen, the longer its tier is allowed to last.
 
-| Tier | Duration | Used for |
-|------|----------|----------|
-| `micro` | 120ms | Hovers, taps, cursor feedback |
-| `small` | 240ms | Chips, zone indicator, dialog slide |
-| `medium` | 360ms | Modals |
-| `complex` | 600ms | Choreographed sequences |
+| Tier      | Duration | Used for                            |
+| --------- | -------- | ----------------------------------- |
+| `micro`   | 120ms    | Hovers, taps, cursor feedback       |
+| `small`   | 240ms    | Chips, zone indicator, dialog slide |
+| `medium`  | 360ms    | Modals                              |
+| `complex` | 600ms    | Choreographed sequences             |
 
 Consume it as `transitions.micro` in Framer Motion, or as `duration-micro ease-enter`
 in Tailwind. Easings are named by intent: `enter` decelerates, `exit` accelerates,
@@ -89,15 +89,15 @@ checks `useReducedMotion()` directly to skip the avatar glow pulse and glide.
 
 ## Interactions
 
-| Input | Behavior |
-|-------|----------|
-| WASD / arrows | Step one tile, opens a panel on entering a zone |
-| Click an object | Walk there, panel opens on arrival |
-| Click the floor | Walk there, crossing zones without opening them |
-| Hover | Cursor turns into a pointer, the object glows, floor tiles show a target |
-| Zone chips | Same as clicking the object, with a shared-layout active indicator |
-| `Escape` | Closes the open panel |
-| `Tab` | Cycles inside the open panel only, and focus returns to the trigger on close |
+| Input           | Behavior                                                                     |
+| --------------- | ---------------------------------------------------------------------------- |
+| WASD / arrows   | Step one tile, opens a panel on entering a zone                              |
+| Click an object | Walk there, panel opens on arrival                                           |
+| Click the floor | Walk there, crossing zones without opening them                              |
+| Hover           | Cursor turns into a pointer, the object glows, floor tiles show a target     |
+| Zone chips      | Same as clicking the object, with a shared-layout active indicator           |
+| `Escape`        | Closes the open panel                                                        |
+| `Tab`           | Cycles inside the open panel only, and focus returns to the trigger on close |
 
 Routing uses breadth-first search over walkable tiles (`src/lib/canvas/pathfinding.ts`).
 Clicking a destination expresses intent, so panels stay closed while the route runs and
@@ -126,21 +126,21 @@ art stays crisp at any width. The frame is capped by `--map-max-width` and by th
 remaining viewport height (`--map-ui-reserve`) so the controls stay above the fold —
 both are defined in `src/app/globals.css`.
 
-| Zone | Hotspot | Section |
-|------|---------|---------|
-| Entrance | `(1,9)` | Hero dialog |
-| Coffee | `(2,2)` | About |
-| Whiteboard | `(15,2)` | Skills |
-| Bookshelf | `(5,5)` | Experience |
-| Desk | `(15,5)` | Projects |
-| Mailbox | `(16,8)` | Contact |
+| Zone       | Hotspot  | Section     |
+| ---------- | -------- | ----------- |
+| Entrance   | `(1,9)`  | Hero dialog |
+| Coffee     | `(2,2)`  | About       |
+| Whiteboard | `(15,2)` | Skills      |
+| Bookshelf  | `(5,5)`  | Experience  |
+| Desk       | `(15,5)` | Projects    |
+| Mailbox    | `(16,8)` | Contact     |
 
 ## Avatar sprite
 
 The avatar uses **one single PNG** — no walk-cycle sprites required.
 
-| Asset | Path | Size |
-|-------|------|------|
+| Asset               | Path                                                | Size     |
+| ------------------- | --------------------------------------------------- | -------- |
 | Idle (front-facing) | `public/assets/sprites/avatar/avatar-idle-down.png` | 32×48 px |
 
 Movement is handled in code:
@@ -164,7 +164,7 @@ the floor tiles.
    filled it with a color, select that area and delete it, or hide/remove the layer.
 3. Keep the character front-facing and bottom-aligned: the feet should touch the last row
    of pixels, because the sprite is anchored to the bottom of its tile.
-4. Export → **PNG** tab → set zoom/scale to **1x** → *Download PNG*. Avoid the spritesheet
+4. Export → **PNG** tab → set zoom/scale to **1x** → _Download PNG_. Avoid the spritesheet
    export; a single frame is what the renderer expects.
 5. Rename to `avatar-idle-down.png` and replace
    `public/assets/sprites/avatar/avatar-idle-down.png`.
@@ -189,12 +189,15 @@ Replace colored placeholder tiles with pixel art:
 ## Deploy (Vercel)
 
 1. Copy env vars:
+
    ```bash
    cp .env.example .env.local
    ```
+
    Set `NEXT_PUBLIC_SITE_URL` to your production domain.
 
 2. Build locally to verify:
+
    ```bash
    pnpm build
    ```
@@ -205,6 +208,7 @@ Replace colored placeholder tiles with pixel art:
    - Add `NEXT_PUBLIC_SITE_URL` in project Environment Variables
 
 Or via CLI:
+
 ```bash
 pnpm dlx vercel
 ```
