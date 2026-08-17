@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "title": "Elda Corona — Senior Frontend Engineer",
+    "description": "Portafolio interactivo en pixel art de Elda Veronica Corona, Senior Frontend Engineer especializada en React, Next.js y TypeScript."
+  },
+  "nav": {
+    "mainNav": "Navegación principal",
+    "classicView": "Vista clásica",
+    "classicViewShort": "Clásica",
+    "worldView": "Mundo pixel",
+    "worldViewShort": "Mundo",
+    "language": "Idioma"
+  },
+  "controls": {
+    "moveHint": "WASD o flechas para moverte",
+    "exploreHint": "Camina sobre un objeto para abrirlo, o salta a una zona abajo",
+    "mapLabel": "Mapa interactivo en pixel art del estudio virtual de Elda",
+    "zoneNav": "Zonas del estudio",
+    "currentZone": "En: {zone}",
+    "directions": {
+      "up": "Mover arriba",
+      "down": "Mover abajo",
+      "left": "Mover a la izquierda",
+      "right": "Mover a la derecha"
+    }
+  },
+  "profile": {
+    "location": "México"
+  },
+  "hero": {
+    "name": "Elda Veronica Corona",
+    "role": "Senior Frontend Engineer",
+    "greeting": "¡Bienvenido a mi estudio virtual! Soy Elda — ingeniera de software que construye aplicaciones web escalables con React, Next.js y TypeScript.",
+    "cta": "Explora la sala para descubrir mi trabajo, experiencia y habilidades."
+  },
+  "hotspots": {
+    "entrance": "Entrada",
+    "coffee": "Sobre mí",
+    "whiteboard": "Skills",
+    "bookshelf": "Experiencia",
+    "desk": "Proyectos",
+    "mailbox": "Contacto"
+  },
+  "sections": {
+    "about": {
+      "title": "Sobre mí",
+      "bio": "Ingeniera de software versátil con experiencia comprobada construyendo aplicaciones web escalables. Me especializo en frontend — React, Next.js, TypeScript — con sólido conocimiento en backend con Node.js, GraphQL y MongoDB.",
+      "highlights": "Destaco en arquitectura limpia, refactor continuo, mentoría a desarrolladores frontend y entrega de soluciones con impacto medible en el negocio.",
+      "languages": "Idiomas: Español (nativo), Inglés (B2 — comunicación escrita y oral efectiva)."
+    },
+    "experience": {
+      "title": "Experiencia",
+      "subtitle": "Trayectoria profesional"
+    },
+    "projects": {
+      "title": "Proyectos",
+      "subtitle": "Trabajos destacados"
+    },
+    "skills": {
+      "title": "Skills",
+      "subtitle": "Tecnologías con las que trabajo"
+    },
+    "contact": {
+      "title": "Contacto",
+      "subtitle": "Conectemos",
+      "emailLabel": "Email",
+      "linkedinLabel": "LinkedIn",
+      "githubLabel": "GitHub",
+      "message": "Abierta a oportunidades de frontend engineering y colaboraciones interesantes."
+    },
+    "education": {
+      "title": "Educación y certificaciones"
+    }
+  },
+  "experience": {
+    "traxi": {
+      "company": "Traxi",
+      "role": "Engineer Specialist — Senior Frontend Developer",
+      "summary": "Lideré el desarrollo del back office de Traxi Business para gestión de transporte de estudiantes y empleados. Apliqué arquitectura limpia, code reviews automatizados y mentoría a desarrolladores frontend."
+    },
+    "kodemia": {
+      "company": "Kodemia",
+      "role": "Full Stack Developer",
+      "summary": "Construí un portal estudiantil con Next.js, React y TypeScript. Backend con NestJS, CockroachDB y Prisma. Testing con Playwright."
+    },
+    "ocho": {
+      "company": "Ocho",
+      "role": "Associate Software Engineer — Frontend Developer",
+      "summary": "Desarrollé back office para aplicación de seguros de auto con React, TypeScript, Styled Components, Formik y Cypress."
+    },
+    "bmt": {
+      "company": "BMT Agency",
+      "role": "Full Stack Developer",
+      "summary": "Integré procesamiento de pagos con Stripe y contribuí a la entrega de proyectos de agencia."
+    },
+    "neoEducate": {
+      "company": "Neo Educate",
+      "role": "Backend Engineer — Main Node.js Engineer",
+      "summary": "Lideré desarrollo de API GraphQL serverless, modelado MongoDB, integración Sanity CMS y workflows GitHub Actions."
+    },
+    "moore": {
+      "company": "Moore App",
+      "role": "Full Stack Developer",
+      "summary": "Creé app de tracking de actividades y reportes de costos para Moore Global. Diseño en Figma, frontend React, API REST con Node.js y MongoDB."
+    }
+  },
+  "projects": {
+    "traxiBusiness": {
+      "title": "Traxi Business Back Office",
+      "description": "Plataforma back office escalable para gestión de transporte con Next.js, Redux y Material UI."
+    },
+    "kodemiaPortal": {
+      "title": "Portal Estudiantil Kodemia",
+      "description": "Portal estudiantil con React Query, Tailwind y cobertura de tests con Playwright."
+    },
+    "ochoBackoffice": {
+      "title": "Back Office Seguros Ocho",
+      "description": "Back office de seguros de auto con React, TypeScript y testing E2E con Cypress."
+    },
+    "neoGraphql": {
+      "title": "API GraphQL Neo Educate",
+      "description": "API GraphQL serverless con MongoDB, Sanity CMS y pipelines CI/CD automatizados."
+    }
+  },
+  "skills": {
+    "categories": {
+      "frontend": "Frontend",
+      "testing": "Testing",
+      "tools": "Herramientas y calidad",
+      "cloud": "Cloud y deploy"
+    }
+  },
+  "education": {
+    "esime": {
+      "degree": "Ingeniería en Comunicaciones y Electrónica",
+      "institution": "Escuela Superior de Ingeniería Mecánica y Eléctrica (ESIME-IPN)"
+    },
+    "certifications": {
+      "kodemiaBootcamp": "Full Stack Developer Bootcamp (MERN) — Kodemia",
+      "scrum": "Scrum Fundamentals Certified",
+      "ibmCloud": "IBM Cloud Certified"
+    }
+  },
+  "common": {
+    "close": "Cerrar",
+    "viewClassic": "Vista clásica"
+  }
+}
