@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --world-wall-dark: #3d3429;
+  --world-wall-light: #5c4f3d;
+  --world-floor-wood: #8b7355;
+  --world-floor-wood-light: #a0896c;
+  --world-rug-teal: #4a7c72;
+  --world-rug-teal-dark: #3a6359;
+  --world-accent-warm: #c4845c;
+  --world-bg-outer: #1e1b2e;
+
+  --ui-dialog-bg: #2a2520;
+  --ui-dialog-border: #e8d5b5;
+  --ui-dialog-text: #f5efe6;
+  --ui-dialog-accent: #7cb09a;
+  --ui-dialog-title: #ffd97d;
+  --ui-dialog-muted: #b8a99a;
+  --ui-hotspot-glow: #7cb09a;
+  --ui-overlay: rgba(15, 13, 20, 0.72);
+
+  --classic-bg: #faf7f2;
+  --classic-surface: #ffffff;
+  --classic-text: #2a2520;
+  --classic-text-muted: #5c5348;
+  --classic-border: #e8d5b5;
+  --classic-accent: #4a7c72;
+  --classic-accent-hover: #3a6359;
+
+  --semantic-success: #7cb09a;
+  --semantic-warning: #ffd97d;
+  --semantic-error: #e07a5f;
+  --semantic-info: #6b9ac4;
+
+  --font-pixel: var(--font-press-start);
+  --font-body: var(--font-dm-sans);
+  --tile-size: 32px;
+  --map-max-width: 1120px;
+  --map-ui-reserve: 19rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --map-ui-reserve: 17rem;
+  }
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-pixel {
+  font-family: var(--font-press-start), monospace;
+}
+
+.font-body {
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.image-pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Keeps the world map fully visible: capped by width and by remaining viewport
+   height so the controls below it stay above the fold. */
+.map-frame {
+  width: 100%;
+  max-width: min(var(--map-max-width), calc((100dvh - var(--map-ui-reserve)) * 20 / 14));
+  aspect-ratio: 20 / 14;
+}
+
+.map-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: manipulation;
+}
+
+/* Framer Motion is handled by MotionConfig reducedMotion="user"; this covers the
+   CSS transitions and keyframes it does not control. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
